@@ -65,6 +65,7 @@
 (defconst perl--repl-buffer-name
   (concat "*" perl--repl-buffer-name/raw "*"))
 
+
 (defun perl-repl (&optional arg)
   "Run an inferior instance of a Perl REPL inside Emacs.
 
@@ -80,7 +81,6 @@ Unless ARG is non-nil, switches to this buffer."
       (display-buffer buffer)
       (select-window (get-buffer-window buffer))
       (perl-repl-mode)
-      (setq show-trailing-whitespace nil)
       )
     (unless arg
       (pop-to-buffer buffer))
@@ -92,6 +92,7 @@ Unless ARG is non-nil, switches to this buffer."
   nil perl--repl-buffer-name/raw
   (setq comint-prompt-regexp perl-repl-prompt-regexp)
   (setq comint-prompt-read-only t)
+  (setq show-trailing-whitespace nil)
   (set (make-local-variable 'paragraph-separate) "\\'")
   (set (make-local-variable 'perl-repl-font-lock-keywords)
        (cperl-load-font-lock-keywords))
