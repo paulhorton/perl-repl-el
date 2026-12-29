@@ -20,7 +20,8 @@
 ;;; History
 
 ;; Apr, 2018  Uploaded to gitlab by Francisco Jurado quicoju.
-;; As far as I (PH) know, Franciso Jurado is the author.
+;;   As far as I (PH) know, Francisco Jurado is the original author,
+;;   likely influenced by previous comint-mode based wrappers (e.g. for Racket??)
 ;;
 ;; Oct, 2024  Pierre-Rouleau made minor changes related to customize
 ;;            and perl-repl-file-path.
@@ -73,7 +74,8 @@ Unless ARG is non-nil, switches to this buffer."
 	(buffer (get-buffer-create perl--repl-buffer-name)))
     (unless (comint-check-proc buffer)
       (apply 'make-comint-in-buffer perl--repl-buffer-name/raw
-	     buffer perl-repl-program perl-repl-arguments))
+             buffer perl-repl-program perl-repl-arguments)
+      )
     (save-selected-window
       (display-buffer buffer)
       (select-window (get-buffer-window buffer))
@@ -152,7 +154,7 @@ Keep original window selected."
 
 (defun perl--repl-eval (expression)
   "Eval EXPRESSION in the *Perl-REPL* buffer.
-Allow Racket process output to be displayed and show the window."
+Allow Perl process output to be displayed and show the window."
   (perl-repl)
   (comint-send-string (perl--get-repl-buffer-process) expression)
   (perl--repl-show-and-move-to-end))
