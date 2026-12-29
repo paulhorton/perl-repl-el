@@ -41,10 +41,12 @@
   "Perl REPL control."
   :group 'perl)
 
+;; re.pl is a wrapper around Perl module Devel::REPL
 (defcustom perl-repl-file-path "re.pl"
   "Path to the program used by `perl-repl'"
   :group 'perl-repl
-  :type 'string)
+  :type 'string
+  )
 
 (defvar perl-repl-arguments '())
 
