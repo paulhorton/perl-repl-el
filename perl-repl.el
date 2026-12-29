@@ -80,6 +80,7 @@ Unless ARG is non-nil, switches to this buffer."
       (display-buffer buffer)
       (select-window (get-buffer-window buffer))
       (perl-repl-mode)
+      (setq show-trailing-whitespace nil)
       )
     (unless arg
       (pop-to-buffer buffer))
