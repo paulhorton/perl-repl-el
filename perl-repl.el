@@ -141,11 +141,6 @@ Unless ARG is non-nil, switches to this buffer."
 (defun perl--get-repl-buffer-process ()
   (get-buffer-process perl--repl-buffer-name))
 
-(defun perl-repl--initialize ()
-  "Helper function to initialize perl-repl"
-  (setq comint-process-echoes t)
-  (setq comint-use-prompt-regexp t))
-
 (defun perl--repl-show-and-move-to-end ()
   "Make the Perl REPL visible, and move point to end.
 Keep original window selected."
