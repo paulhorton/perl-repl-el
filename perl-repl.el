@@ -17,6 +17,24 @@
 ;; program.  That can be a script that executes "" perl -de 0"" or can be
 ;; something like "re.pl".    The default is "re.pl"
 
+
+;;; Commentary
+
+;;  To ensure a newline between previous output and next prompt;
+;;  add the following to your ~/.re.pl/repl.rc config file:
+;;
+;;      $_REPL->prompt("\n\$_ ");
+;;
+;;
+;;  If you want a quick and dirty REPL, enter
+;;
+;;      no strict 'vars'
+;;
+;;  after opening a *Perl-REPL* buffer.
+;;
+;;  To consider: an option could be added to do this automatically.
+
+
 ;;; History
 
 ;; Apr, 2018  Uploaded to gitlab by Francisco Jurado quicoju.
